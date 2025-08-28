@@ -37,6 +37,13 @@ if (NOT CMAKE_CROSSCOMPILING)
 
   add_executable(generate_mime_types_gperf ${GPERF_GEN_SOURCE})
 
+if(DEFINED GPERF_CXX_COMPILER)
+	set(CMAKE_CXX_COMPILER "${GPERF_CXX_COMPILER}")
+	set(CMAKE_CXX_FLAGS "")
+	set(CMAKE_EXE_LINKER_FLAGS "")
+	set(CMAKE_SYSROOT "")
+endif()
+
   add_custom_command(
     OUTPUT ${GPERF_FILES}
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
