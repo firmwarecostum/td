@@ -185,6 +185,14 @@ if (NOT CMAKE_CROSSCOMPILING)
   endif()
 
   add_executable(generate_mtproto ${TL_GENERATE_MTPROTO_SOURCE})
+
+if(DEFINED TL_GENERATE_MTPROTO_CXX_COMPILER)
+	set(CMAKE_CXX_COMPILER "${TL_GENERATE_MTPROTO_CXX_COMPILER}")
+	set(CMAKE_CXX_FLAGS "")
+	set(CMAKE_EXE_LINKER_FLAGS "")
+	set(CMAKE_SYSROOT "")
+endif()
+
   target_link_libraries(generate_mtproto PRIVATE tdtl tl_writer_cpp)
   add_custom_target(tl_generate_mtproto
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/auto
