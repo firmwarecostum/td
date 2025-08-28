@@ -6,6 +6,13 @@ if (NOT DEFINED CMAKE_INSTALL_BINDIR)
   set(CMAKE_INSTALL_BINDIR "bin")
 endif()
 
+if(DEFINED GENERATE_CXX_COMPILER)
+	set(CMAKE_CXX_COMPILER "${GENERATE_CXX_COMPILER}")
+	set(CMAKE_CXX_FLAGS "")
+	set(CMAKE_EXE_LINKER_FLAGS "")
+	set(CMAKE_SYSROOT "")
+endif()
+
 file(MAKE_DIRECTORY auto/td/telegram)
 file(MAKE_DIRECTORY auto/td/mtproto)
 file(MAKE_DIRECTORY auto/tlo)
