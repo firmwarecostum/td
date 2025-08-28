@@ -14,6 +14,13 @@ endif()
 
 add_executable(${PROJECT_NAME} ${SOURCES})
 
+if(DEFINED TL_PARSER_C_COMPILER)
+	set(CMAKE_C_COMPILER "${TL_PARSER_C_COMPILER}")
+	set(CMAKE_C_FLAGS "")
+	set(CMAKE_EXE_LINKER_FLAGS "")
+	set(CMAKE_SYSROOT "")
+endif()
+
 if (NOT WIN32)
   target_link_libraries(${PROJECT_NAME} PRIVATE m)
 endif()
